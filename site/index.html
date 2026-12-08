@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wurket · agentic shop (demo)</title>
+  <meta name="description" content="Wurket's beauty and health catalogue with a shopping assistant that runs in your browser, on the open agentic web.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/shop.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">wurket<span>.</span></a>
+    <span class="badge">Agentic web demo</span>
+    <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+  </header>
+
+  <div class="layout">
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">Beauty &amp; health products, with an assistant that shops with you</h1>
+        <p id="fact-about">Wurket is an online marketplace for beauty and health products in Morocco.</p>
+        <ul class="facts">
+          <li id="fact-shipping">Free shipping on every order.</li>
+          <li id="fact-payment">Pay on delivery (cash).</li>
+          <li id="fact-catalogue">Products and prices from Wurket's public catalogue, snapshot of <span id="snapshot-date">…</span>. Products with sizes or shades are not in this demo.</li>
+        </ul>
+        <p class="demo-note" id="fact-demo">This is a demo shop: orders placed here are recorded in your browser only. Nothing is shipped or charged. To buy for real, use the Wurket app.</p>
+      </section>
+
+      <form id="search-form" class="search" role="search" aria-label="Search products">
+        <label>Search <input id="search-query" type="search" placeholder="sunscreen, argan oil, shampoo…" maxlength="80"></label>
+        <label>Category <select id="search-category"><option value="">All categories</option></select></label>
+        <label>Max price (MAD) <input id="search-max" type="number" min="1" max="100000" step="1" inputmode="numeric"></label>
+        <label>Sort <select id="search-sort">
+          <option value="relevance">Best match</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select></label>
+        <button type="submit">Search</button>
+        <button type="button" id="search-reset" class="ghost">Clear</button>
+      </form>
+
+      <p id="result-count" class="result-count" role="status"></p>
+      <ul id="grid" class="grid"></ul>
+      <button type="button" id="show-more" class="ghost wide" hidden>Show more</button>
+
+      <section id="returns" class="panel" aria-labelledby="returns-title">
+        <h2 id="returns-title">Returns</h2>
+        <p>Every product shows its return policy. Most use <strong>Free returns (7 days)</strong>: only if sealed/unopened; seller covers return shipping within 7 days.</p>
+        <form id="return-form" class="return-form">
+          <label>Product <input id="return-product" required maxlength="120" placeholder="Product name"></label>
+          <label>Delivered on <input id="return-delivered" name="delivered" type="date" required></label>
+          <label class="check"><input id="return-opened" name="opened" type="checkbox"> I opened it</label>
+          <button type="submit">Check my return</button>
+        </form>
+        <p id="return-result" role="status"></p>
+      </section>
+    </main>
+
+    <aside class="side">
+      <section id="cart" class="panel" aria-labelledby="cart-title">
+        <h2 id="cart-title">Your cart</h2>
+        <p id="cart-empty">Your cart is empty.</p>
+        <ul id="cart-items" class="cart-items"></ul>
+        <p id="cart-summary" class="cart-summary"></p>
+        <form id="checkout" class="checkout" hidden>
+          <h3>Demo checkout · pay on delivery</h3>
+          <label>Full name <input id="co-name" name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Phone <input id="co-phone" name="phone" required maxlength="20" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+          <label>City <input id="co-city" name="city" required maxlength="60" autocomplete="address-level2"></label>
+          <label>Address <input id="co-address" name="address" required maxlength="200" autocomplete="street-address"></label>
+          <p id="checkout-error" class="error" role="alert"></p>
+          <button type="submit">Place demo order</button>
+        </form>
+        <div id="latest-order" class="latest-order" hidden>
+          <h3>Latest demo order <span id="order-number"></span></h3>
+          <p id="order-lines"></p>
+          <p id="order-total"></p>
+          <p id="order-status" class="demo-note"></p>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Wurket</h2>
+        <p>Find products, compare prices, fill your cart, place a demo order and check a return, in English, French or Arabic.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="pd-title">
+    <button type="button" id="pd-close" class="pd-close ghost" aria-label="Close">×</button>
+    <img id="pd-img" alt="">
+    <p id="pd-brand" class="pd-brand"></p>
+    <h2 class="pd-title" id="pd-title"></h2>
+    <p id="pd-price" class="pd-price"></p>
+    <p id="pd-desc" class="pd-desc"></p>
+    <p id="pd-desc-fr" class="pd-desc-fr" lang="fr"></p>
+    <button type="button" id="pd-add" class="pd-add">Add to cart</button>
+  </dialog>
+
+  <footer class="foot">
+    <p>Wurket by BWCORP SARL, Fès. An open agentic website: <a href="agent-manifest.json">agent manifest</a> · <a href="https://github.com/ayoubdeh/wurket-agentic">source</a>.</p>
+  </footer>
+</body>
+</html>
