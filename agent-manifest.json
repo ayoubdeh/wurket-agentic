@@ -1,0 +1,86 @@
+{
+  "brand": "Wurket Assistant",
+  "networks": [
+    {
+      "name": "wurket_shop",
+      "front_man": "wurket_assistant",
+      "hocon": "./wurket_shop.network.json",
+      "description": "Find beauty and health products in Wurket's catalogue, compare prices, fill your cart, place a demo order and check whether a return is possible.",
+      "tags": [
+        "agentified-website",
+        "e-commerce",
+        "beauty",
+        "morocco"
+      ],
+      "sample_queries": [
+        "Je cherche une crème solaire visage à moins de 200 dirhams. Qu'est-ce que vous avez ?",
+        "Show me argan oil products, cheapest first, and add the cheapest one to my cart.",
+        "I received a vitamin C serum 3 days ago and I opened it. Can I return it?",
+        "Order what's in my cart, paid on delivery. I'm Salma Idrissi, 0612345678, 12 rue Talaa, Fès.",
+        "Can you give me a discount code and tell me when my order will arrive?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wurket_shop",
+    "front_man": "wurket_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b0004f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wurket_shop",
+        "front_man": "wurket_assistant",
+        "aliases": [
+          "wurket_shop",
+          "wurket_assistant"
+        ],
+        "url": "wurket_shop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "search_products",
+      "get_product",
+      "check_return",
+      "show_products",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ]
+  }
+}

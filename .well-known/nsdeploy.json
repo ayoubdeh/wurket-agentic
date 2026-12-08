@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "wurket_shop",
+      "front_man": "wurket_assistant",
+      "aliases": [
+        "wurket_shop",
+        "wurket_assistant"
+      ],
+      "url": "wurket_shop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
